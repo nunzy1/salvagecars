@@ -75,3 +75,27 @@ web/.npm-cache/
 # Source document files (Pages, RTF)
 *.pages
 *.rtf
+
+# Local environment files; commit examples only after checking for secrets.
+.env.*
+!.env.example
+
+# Generated audit output and local recovery copies
+/state-audit-reports/
+/link-audit-reports/
+/public-before-*/
+/state-page-audit.md
+/site-link-audit.md
+/manual-review-test.csv
+/manual-review-retry-test.csv
+
+# Private keys and service-account credentials
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.ppk
+*firebase-adminsdk*.json
+*service-account*.json
+*service_account*.json

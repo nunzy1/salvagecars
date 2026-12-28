@@ -5,6 +5,33 @@
       "firebase.json",
       "**/.*",
       "**/node_modules/**"
+    ],
+    "headers": [
+      {
+        "source": "**",
+        "headers": [
+          {
+            "key": "X-Content-Type-Options",
+            "value": "nosniff"
+          },
+          {
+            "key": "X-Frame-Options",
+            "value": "DENY"
+          },
+          {
+            "key": "Referrer-Policy",
+            "value": "strict-origin-when-cross-origin"
+          },
+          {
+            "key": "Permissions-Policy",
+            "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+          },
+          {
+            "key": "Content-Security-Policy",
+            "value": "default-src 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; frame-src 'none'; form-action 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-07okWEPv+x0M6btvG4perZQa5FE8vTN4plXO1bWCB+A=' 'sha256-9Ctf1XFWt/wY8jQwEl11rJSAn/IQBzTf3s+t48cbQQ4=' 'sha256-YAaZvBTthoUkIDM9qpre178tah11SufZcGvkXhFEXyk=' 'sha256-Yb5ZhSAcE4SN72BsRzVBeUr1VYX6lPmcWETCflnu2VA=' 'sha256-pHMU3dcuxqTXgUeOXHyBPvdp1S+KfR3cB+X2g8Zzdo0=' 'sha256-qzps2RZG1EJD/DU83flbFsAEnd8onhD36vcMUtwY3Mw=' 'sha256-xRVkDKReGBxHvqGX3T5Ksdq65LoR9kohPjlktZmRFfA='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com; worker-src 'none'; media-src 'none'; manifest-src 'self'"
+          }
+        ]
+      }
     ]
   }
 }
