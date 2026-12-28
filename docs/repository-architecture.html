@@ -72,22 +72,25 @@
             <li>Encourage consistency.</li>
             <li>Keep documentation close to implementation.</li>
             <li>Separate project documentation from public website content.</li>
+            <li>Separate source-controlled material from generated, private and temporary local files.</li>
             <li>Make future automation straightforward.</li>
         </ul>
     </section>
 
     <section class="mb-12">
 <h2 class="text-2xl font-bold mb-4">4. Repository Structure</h2>
-<p class="mb-4">The repository separates internal working documents, public website files, and maintenance scripts. The following tree shows the major verified locations; hidden configuration files and any additional local files are not exhaustively represented.</p><pre class="bg-slate-900 text-slate-100 rounded-xl p-6 overflow-x-auto text-sm"><code>salvagecars/
+<p class="mb-4">The repository separates project documentation, deployable public website files, hosting configuration, and maintenance scripts. The following tree describes the intended maintained layout; it excludes local test artifacts, generated reports, private working notes, temporary files and backup copies. The directory name is illustrative, not a required local project name.</p><pre class="bg-slate-900 text-slate-100 rounded-xl p-6 overflow-x-auto text-sm"><code>salvagecars/
 ├── README.md
 ├── firebase.json
+├── .firebaserc
+├── .firebaseignore
+├── .gitignore
+├── package.json
+├── package-lock.json
+├── tailwind.config.cjs
+├── styles/
+│   └── tailwind.input.css
 ├── docs/
-│   ├── design-system.html
-│   ├── site-structure-user-nav.html
-│   ├── repository-architecture.html
-│   ├── state-page-template.html
-│   ├── page-templates.html
-│   └── state-page-content-model.html
 ├── public/
 │   ├── index.html
 │   ├── questions/
@@ -98,25 +101,34 @@
 │   ├── privacy/
 │   ├── terms/
 │   └── assets/
+├── audit_state_guidance.py
+├── audit_external_links.py
 ├── audit-state-pages.py
 ├── check-question-navigation.py
-└── audit-site-links.py</code></pre><p class="mb-4">Firebase Hosting deploys the <code>public/</code> directory, as configured in <code>firebase.json</code>.</p>
+├── check_security_headers.py
+└── audit-site-links.py</code></pre><p class="mb-4">Firebase Hosting deploys the <code>public/</code> directory, as specified in <code>firebase.json</code>. Root configuration and maintenance scripts, <code>docs/</code>, and local reports are not website content. Verify the configured hosting directory and the intended Firebase project before deploying; do not copy a test-project association into production or assume the active CLI project is correct.</p><p class="mb-4">This is an architecture reference, not a Git tracked-file inventory or a claim that a cleanup has already been performed. Test and production working trees may differ. Reconcile actual contents and deployment settings before integrating changes.</p>
 </section>
 
     <section class="mb-12">
 <h2 class="text-2xl font-bold mb-4">5. Documentation</h2>
-<p class="mb-4">The <code>docs/</code> directory contains internal project documentation that is kept in the repository but not deployed as part of the public website.</p><pre class="bg-slate-900 text-slate-100 rounded-xl p-6 overflow-x-auto text-sm"><code>docs/
+<p class="mb-4">The <code>docs/</code> directory contains the internal project documentation maintained alongside the implementation but excluded from the public website deployment. “Internal” denotes the audience and purpose; material committed to a public GitHub repository is publicly readable. Do not include credentials, tokens, private logs or unnecessary personal or operational information.</p><p class="mb-4">The maintained documentation set includes the following standards, operational references and historical verification records. The documentation index identifies the current role of each file.</p><pre class="bg-slate-900 text-slate-100 rounded-xl p-6 overflow-x-auto text-sm"><code>docs/
+├── README.md
 ├── design-system.html
 ├── site-structure-user-nav.html
 ├── repository-architecture.html
 ├── state-page-template.html
 ├── page-templates.html
-└── state-page-content-model.html</code></pre><p class="mb-4">Separately, the website publishes the Vision and Architecture documents under <code>public/vision/</code> and <code>public/architecture/</code>.</p>
+├── state-page-content-model.html
+├── content-standards.html
+├── State_Guidance_Monitoring_Checklist_v1.docx
+├── State_Guidance_Monitoring_Tracker_v1.xlsx
+└── verification/
+    └── step-48-state-guidance-consistency-review.md</code></pre><p class="mb-4">The root <code>README.md</code> introduces the repository and points to the documentation index. The <code>docs/README.md</code> Project Documentation &amp; Maintenance Guide is the living file index and operational workflow; this architecture document defines locations and boundaries rather than duplicating those procedures.</p><p class="mb-4">Use <code>docs/verification/</code> for concise, accepted historical verification records that are suitable for source control, such as the <a class="font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-800" href="verification/step-48-state-guidance-consistency-review.md">Step 48 consistency review</a>. Keep generated raw reports, local backups and large checkpoint archives in appropriate retained storage outside <code>public/</code>; review whether any evidence needs to be versioned rather than committing every generated file.</p><p class="mb-4">Separately, the website publishes the Vision and Architecture documents under <code>public/vision/</code> and <code>public/architecture/</code>. These are visitor-facing pages, not interchangeable with the internal repository architecture or standards.</p>
 </section>
 
     <section class="mb-12">
 <h2 class="text-2xl font-bold mb-4">6. Public Website</h2>
-<p class="mb-4">The <code>public/</code> directory contains the website files deployed to Firebase Hosting.</p><pre class="bg-slate-900 text-slate-100 rounded-xl p-6 overflow-x-auto text-sm"><code>public/
+<p class="mb-4">The <code>public/</code> directory contains the approved website files and shared resources served by Firebase Hosting. Its folder structure corresponds to the public site routes.</p><pre class="bg-slate-900 text-slate-100 rounded-xl p-6 overflow-x-auto text-sm"><code>public/
 ├── index.html
 ├── questions/
 ├── states/
@@ -127,23 +139,27 @@
 ├── terms/
 └── assets/
     ├── css/
-    ├── images/
-    └── js/</code></pre><p class="mb-4">The homepage contains the State Guidance directory; the individual jurisdiction pages and seven question journeys have their own directories.</p>
+    │   ├── tailwind.min.css
+    │   └── tailwind.LICENSE.txt
+    ├── fonts/
+    │   ├── inter-*.woff2 (seven subsets)
+    │   └── Inter-OFL.txt
+    └── js/
+        └── privacy-consent.js</code></pre><p class="mb-4">The homepage contains the State Guidance directory; the individual jurisdiction pages and seven question journeys have their own directories. See <a class="font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-800" href="site-structure-user-nav.html">Site Structure &amp; User Navigation</a> for the routes and navigation behavior.</p><p class="mb-4">Do not place documentation, audit scripts, generated reports, rollback directories, working notes or credentials in the hosting directory. Hosting ignore rules are a supplementary safeguard, not a substitute for keeping the deployable tree clean. Only approved site content and the assets the site requires belong here.</p>
 </section>
 
     <section class="mb-12">
 <h2 class="text-2xl font-bold mb-4">7. Assets</h2>
-<p class="mb-4">The current <code>public/assets/</code> directory has <code>css/</code>, <code>images/</code>, and <code>js/</code> subdirectories. In the supplied website snapshot, these contain placeholder <code>.gitkeep</code> files rather than a developed shared asset library.</p><p class="mb-4">Reusable assets can be centralized here as the site evolves. Avoid creating extra asset directories without a practical need.</p>
+<p class="mb-4">Reusable public assets belong under <code>public/assets/</code>. The shared JavaScript file <code>public/assets/js/privacy-consent.js</code> provides the sitewide analytics preference and Privacy Choices interaction. Pages should reference this shared implementation rather than introduce separate page-specific consent scripts.</p><p class="mb-4">The accepted production implementation serves the generated stylesheet from <code>public/assets/css/</code> and the seven local Inter WOFF2 subsets from <code>public/assets/fonts/</code>. Retain their license files alongside those assets. The <a class="font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-800" href="design-system.html">Design System</a> defines the styling and font-loading standards.</p><p class="mb-4">Keep CSS source in <code>styles/tailwind.input.css</code>, Tailwind configuration and package manifest and lockfile at the root, and installed development dependencies in the excluded <code>node_modules/</code> directory. Build inputs and maintenance tooling are not public runtime files. Use the <a class="font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-800" href="README.md#44-production-css-build">production CSS build procedure</a>; commit the approved generated stylesheet with its build inputs, not the dependency directory. Create other shared asset directories only when they contain needed resources.</p>
 </section>
 
     <section class="mb-12">
 <h2 class="text-2xl font-bold mb-4">8. Guides</h2>
-<p class="mb-4">Educational guides live under <code>public/guides/</code>. The directory includes a guide index and a separate <code>index.html</code> for each guide.</p><pre class="bg-slate-900 text-slate-100 rounded-xl p-6 overflow-x-auto text-sm"><code>public/guides/
+<p class="mb-4">Educational guides live under <code>public/guides/</code>. The directory includes the guide index and an <code>index.html</code> inside each completed guide directory. For example:</p><pre class="bg-slate-900 text-slate-100 rounded-xl p-6 overflow-x-auto text-sm"><code>public/guides/
 ├── index.html
 ├── how-to-buy-a-salvage-car/index.html
 ├── what-is-a-salvage-car/index.html
-├── is-a-salvage-car-worth-it/index.html
-└── state-and-auction-terms/index.html</code></pre><p class="mb-4">This structure supports readable URLs and allows the guide library to grow by topic.</p>
+└── state-and-auction-terms/index.html</code></pre><p class="mb-4">This structure supports readable URLs and allows the guide library to grow by topic. Create new guide directories and navigation entries when the corresponding content exists. The guide index is not itself an individual guide.</p>
 </section>
 
     <section class="mb-12">
@@ -159,12 +175,12 @@
 <h2 class="text-2xl font-bold mb-4">10. Question Journeys</h2>
 <p class="mb-4">The seven question journeys live under <code>public/questions/</code>. Each journey has its own directory and <code>index.html</code>.</p><pre class="bg-slate-900 text-slate-100 rounded-xl p-6 overflow-x-auto text-sm"><code>public/questions/
 ├── can-my-vehicle-be-rebuilt/index.html
-├── before-buying/index.html
+├── title-brands/index.html
+├── vehicle-inspections/index.html
 ├── back-on-the-road/index.html
 ├── out-of-state-vehicles/index.html
 ├── selling-or-transferring/index.html
-├── title-brands/index.html
-└── vehicle-inspections/index.html</code></pre><p class="mb-4">Journey pages direct visitors to relevant sections of jurisdiction pages using state-specific anchors. The <code>check-question-navigation.py</code> script validates those links.</p>
+└── before-buying/index.html</code></pre><p class="mb-4">Journey pages direct visitors to relevant sections of jurisdiction pages using state-specific anchors. There is no separate question index page in the accepted structure; visitors enter via the homepage question list. Maintain the existing journey scripts and stable anchors, including jurisdiction-specific exceptions. <code>check-question-navigation.py</code> validates the mapped destinations and <code>audit_state_guidance.py</code> provides additional source-level mapping checks.</p>
 </section>
 
     <section class="mb-12">
@@ -183,14 +199,23 @@ public/terms/index.html</code></pre><p class="mb-4">Any additional policy or dis
 
     <section class="mb-12">
 <h2 class="text-2xl font-bold mb-4">13. Validation and Maintenance</h2>
-<p class="mb-4">Three scripts in the repository root support ongoing quality checks:</p><ul class="list-disc ml-8 space-y-2 mb-6"><li><code>audit-state-pages.py</code> — checks structural consistency across jurisdiction pages.</li><li><code>check-question-navigation.py</code> — checks question-journey links to jurisdiction sections.</li><li><code>audit-site-links.py</code> — checks internal links and anchors, including obsolete state-index references.</li></ul><p class="mb-4">Validation scripts should remain easy to find and run as content and navigation change. The repository also contains audit reports and working notes, which can be reviewed during a separate cleanup pass.</p>
+<p class="mb-4">Keep maintenance tools in the project root, outside the deployed content. Each script has a distinct purpose; filenames, dependencies and options are documented in the script itself. Use the appropriate checks for the scope of a change.</p><div class="overflow-x-auto mb-6"><table class="w-full border-collapse text-left text-sm">
+<thead><tr class="border-b border-slate-300"><th class="py-3 pr-4">Script</th><th class="py-3 pr-4">Purpose</th><th class="py-3">Dependencies / scope</th></tr></thead>
+<tbody>
+<tr class="border-b border-slate-200"><td class="py-3 pr-4 align-top"><code>audit_state_guidance.py</code></td><td class="py-3 pr-4 align-top">Source-level State Guidance consistency, mapping checks and comparison with earlier findings.</td><td class="py-3 align-top">Python 3.8+, standard library. No network.</td></tr>
+<tr class="border-b border-slate-200"><td class="py-3 pr-4 align-top"><code>audit_external_links.py</code></td><td class="py-3 pr-4 align-top">Official and other external-link inventory, network checks, retry and comparison reports.</td><td class="py-3 align-top">Python 3.8+, standard library. Network for live checks; inventory-only and comparison-only modes are offline.</td></tr>
+<tr class="border-b border-slate-200"><td class="py-3 pr-4 align-top"><code>audit-state-pages.py</code></td><td class="py-3 pr-4 align-top">Earlier read-only structural audit of state HTML. Retain pending review of overlap with the newer audit.</td><td class="py-3 align-top">Python 3 and Beautiful Soup 4.</td></tr>
+<tr class="border-b border-slate-200"><td class="py-3 pr-4 align-top"><code>check-question-navigation.py</code></td><td class="py-3 pr-4 align-top">Check question-page dropdown destinations and HTML anchors.</td><td class="py-3 align-top">Python 3 and Node.js.</td></tr>
+<tr class="border-b border-slate-200"><td class="py-3 pr-4 align-top"><code>audit-site-links.py</code></td><td class="py-3 pr-4 align-top">Internal static links and fragment checks, including obsolete state-index references.</td><td class="py-3 align-top">Python 3, standard library.</td></tr>
+<tr><td class="py-3 pr-4 align-top"><code>check_security_headers.py</code></td><td class="py-3 pr-4 align-top">Verify the reviewed Hosting header policy, script locations and inline navigation hashes.</td><td class="py-3 align-top">Python 3.8+, standard library. Offline; read-only unless explicitly updating approved hashes.</td></tr>
+</tbody></table></div><p class="mb-4">The accepted production-font-aware <code>audit_state_guidance.py</code> revision is v1.0.2; v1.0.1 is retained in the Step 48 record as the historical baseline. The archived external-link tool is v2.0.2. Use the validated revision appropriate to the current working tree; check the tool’s supported version and help options before use. An earlier tool should not be retired merely because a newer script overlaps with part of its scope; assess coverage first.</p><p class="mb-4">State and external-link audits write report sets to <code>state-audit-reports/</code> and <code>link-audit-reports/</code> respectively by default. Earlier structural and site-link checks can produce Markdown reports at the project root. Treat these as generated evidence, not deployable resources. Preserve the accepted comparison baseline and useful manual-review records in appropriate storage. Source heuristics and HTTP results do not prove browser behavior or substantive accuracy.</p><p class="mb-4">For ongoing review of official-source requirements, use the monitoring checklist and tracker under <code>docs/</code>. Refer to the Project Documentation &amp; Maintenance Guide for which checks to run for particular changes and how to interpret their results.</p>
 </section>
 
     <section class="mb-12">
 <h2 class="text-2xl font-bold mb-4">14. Naming Standards</h2>
 <p class="mb-4">Directories should use lowercase, descriptive names with hyphens between words and should match public URLs where practical.</p><pre class="bg-slate-900 text-slate-100 rounded-xl p-6 overflow-x-auto text-sm"><code>how-to-buy-a-salvage-car
 can-my-vehicle-be-rebuilt
-district-of-columbia</code></pre><p class="mb-4">Use an <code>index.html</code> file within each published page directory to support clean URLs.</p>
+district-of-columbia</code></pre><p class="mb-4">Use an <code>index.html</code> file within each published page directory to support clean URLs. Preserve established filenames for the audit scripts; do not rename them merely to unify naming conventions, because commands and references depend on their exact names.</p>
 </section>
 
     <section class="mb-12">
@@ -224,8 +249,24 @@ district-of-columbia</code></pre><p class="mb-4">Use an <code>index.html</code> 
             <li>The structure mirrors the product.</li>
             <li>Future automation can be added without major reorganization.</li>
             <li>The repository remains understandable after years of growth.</li>
+            <li>The public hosting directory contains only intended website resources.</li>
+            <li>Maintenance evidence, previous releases and private operational records are retained without being inadvertently published.</li>
         </ul>
     </section>
+
+<section class="mb-12 mt-12">
+<h2 class="text-2xl font-bold mb-4">17. Working Copies, Cleanup and Deployment Boundaries</h2>
+<p class="mb-4">Maintain a separate test working copy and verify changes there before promoting an approved batch to the primary working tree. Preserve a known-good backup outside the hosting directory before replacing site files. Do not use a temporary backup directory as a deployment source or include it in an ordinary source-control commit.</p>
+<ul class="list-disc ml-8 space-y-2 mb-6">
+<li>Keep Firebase caches, debug logs, operating-system artifacts, generated audit outputs, local draft or backup files and private working notes out of the deployable website. Review source-control ignore rules and tracked-file status separately; ignore rules alone do not remove already tracked files.</li>
+<li>Do not store access tokens, service-account credentials, local environment secrets or private account information in the public repository or website. Inspect candidate artifacts before tracking; retain private operational reference material securely outside the public repository.</li>
+<li>Identify stray duplicate or empty directories and obsolete files before removal. Confirm they contain no required source, references, or rollback evidence and retain an appropriate backup. Cleanup is a controlled change, not an assumption based on a folder name alone.</li>
+<li>Keep local testing isolated from production deployment using an explicitly selected demo project in the Hosting emulator. Retain separate test and production project associations; do not copy the test <code>.firebaserc</code> into production. Verify the actual target, hosting directory, exclusions and approved release content before publishing; do not rely on a generic deployment command alone.</li>
+<li>Maintain the reviewed five-header policy in <code>firebase.json</code>. Question-page inline scripts are authorized by content hashes; changes require policy verification. Follow the <a class="font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-800" href="README.md#45-security-policy-verification">security policy verification procedure</a> and verify actual Hosting responses before release.</li>
+<li>Verify repository changes and website deployments separately. Files committed to the public GitHub repository may be publicly accessible even if they are not deployed to SalvageCars.com.</li>
+</ul>
+<p class="mb-4">Follow the Project Documentation &amp; Maintenance Guide for concrete maintenance, integration, rollback, release and production-verification procedures. This document describes the intended structure and boundaries; a later inventory/cleanup pass must confirm the actual working tree and its configuration.</p>
+</section>
 
 </main>
 

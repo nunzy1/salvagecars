@@ -6,21 +6,22 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>How to Buy a Salvage Car | SalvageCars.com</title>
 <meta content="Learn how to evaluate a salvage vehicle before you buy, including title status, vehicle history, damage, repair costs, state requirements, insurance, and resale." name="description"/>
-<script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+
+
+
+
 <style>
-body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+
 a:focus-visible{outline:3px solid #2563eb;outline-offset:3px;border-radius:6px}
 .prose-copy p+p{margin-top:1rem}.prose-copy ul{margin-top:1rem;padding-left:1.5rem;list-style:disc}.prose-copy li+li{margin-top:.5rem}
 </style>
+<link rel="stylesheet" href="/assets/css/tailwind.min.css">
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased">
 <header class="border-b border-slate-200 bg-white">
-<div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 md:px-8">
+<div class="mx-auto flex max-w-7xl px-6 py-5 md:px-8 flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
 <a class="text-xl font-extrabold tracking-tight text-slate-900 no-underline" href="/">SalvageCars.com</a>
-<nav aria-label="Primary navigation" class="flex items-center gap-6 text-sm font-medium md:text-base">
+<nav aria-label="Primary navigation" class="flex items-center gap-6 text-sm font-medium md:text-base flex-wrap gap-y-2">
 <a class="text-slate-600 no-underline hover:text-slate-900" href="/guides/">Guides</a>
 <a class="text-slate-600 no-underline hover:text-slate-900" href="/#state-guidance">State Guidance</a>
 </nav>
@@ -31,10 +32,10 @@ a:focus-visible{outline:3px solid #2563eb;outline-offset:3px;border-radius:6px}
 <div class="max-w-3xl">
 <nav aria-label="Breadcrumb" class="mb-8 text-sm text-slate-600">
 <ol class="flex flex-wrap items-center gap-2">
-<li><a class="text-blue-700 underline underline-offset-4 hover:text-blue-800" href="/">Home</a></li>
-<li aria-hidden="true" class="text-slate-400">→</li>
-<li><a class="text-blue-700 underline underline-offset-4 hover:text-blue-800" href="/guides/">Guides</a></li>
-<li aria-hidden="true" class="text-slate-400">→</li>
+<li><a href="/" class="text-slate-500 hover:text-slate-700 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">Home</a></li>
+<li aria-hidden="true" class="text-slate-400">/</li>
+<li><a href="/guides/" class="text-slate-500 hover:text-slate-700 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">Guides</a></li>
+<li aria-hidden="true" class="text-slate-400">/</li>
 <li aria-current="page" class="text-slate-500">How to Buy a Salvage Car</li>
 </ol>
 </nav>
@@ -195,13 +196,13 @@ NMVTIS is a federal vehicle-history system overseen by the U.S. Department of Ju
 Consumer reports are available through approved third-party NMVTIS providers and may require a fee. SalvageCars.com is not affiliated with NMVTIS, AAMVA, the U.S. Department of Justice, or its approved data providers.
 </p>
 <p class="mt-3">
-<a class="font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-800" href="https://vehiclehistory.bja.ojp.gov/nmvtis_vehiclehistory" rel="noopener noreferrer">Visit the official NMVTIS consumer access page →</a>
+<a class="font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-800" href="https://vehiclehistory.bja.ojp.gov/nmvtis_vehiclehistory" rel="noopener noreferrer" referrerpolicy="no-referrer">Visit the official NMVTIS consumer access page →</a>
 </p>
 </div>
 <div>
 <h3 class="text-lg font-semibold">Federal Trade Commission — Used Car Guidance</h3>
 <p class="mt-2 text-base leading-7 text-slate-600">Consumer guidance on researching used vehicles, obtaining vehicle-history information, checking recalls, and arranging independent inspections.</p>
-<p class="mt-3"><a class="font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-800" href="https://consumer.ftc.gov/articles/buying-used-car-dealer" rel="noopener noreferrer">Read FTC used-car guidance →</a></p>
+<p class="mt-3"><a class="font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-800" href="https://consumer.ftc.gov/articles/buying-used-car-dealer" rel="noopener noreferrer" referrerpolicy="no-referrer">Read FTC used-car guidance →</a></p>
 </div>
 </div>
 <p class="mt-6 text-[18px] leading-[1.65] text-slate-700">For salvage-title, rebuilt-title, inspection, and registration requirements, use the official motor vehicle agency or other appropriate government source for the state where you intend to title and register the vehicle.</p>
@@ -214,15 +215,18 @@ Consumer reports are available through approved third-party NMVTIS providers and
 </div>
 </article>
 </main>
-<footer class="border-t border-slate-200 bg-slate-50">
-<div class="mx-auto max-w-7xl px-6 py-8 md:px-8">
-<nav aria-label="Footer navigation" class="flex flex-wrap gap-x-6 gap-y-3 text-sm">
-<a class="text-slate-600 underline underline-offset-4 hover:text-slate-900" href="/vision/">SalvageCars.com Vision</a>
-<a class="text-slate-600 underline underline-offset-4 hover:text-slate-900" href="/architecture/">Architecture</a>
-<a class="text-slate-600 underline underline-offset-4 hover:text-slate-900" href="/privacy/">Privacy</a>
-<a class="text-slate-600 underline underline-offset-4 hover:text-slate-900" href="/terms/">Terms</a>
-</nav>
-</div>
+<footer class="border-t border-slate-200 bg-white">
+  <div class="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-8 text-sm text-slate-600 md:flex-row md:items-center md:justify-between md:px-8">
+    <p>© SalvageCars.com</p>
+    <nav aria-label="Footer navigation" class="flex flex-wrap gap-x-5 gap-y-2">
+      <a href="/vision/" class="hover:text-slate-900 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">Vision</a>
+      <a href="/architecture/" class="hover:text-slate-900 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">Architecture</a>
+      <a href="/privacy/" class="hover:text-slate-900 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">Privacy</a>
+      <a href="/terms/" class="hover:text-slate-900 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">Terms</a>
+      <a href="#" data-privacy-choices class="hover:text-slate-900 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">Privacy Choices</a>
+    </nav>
+  </div>
 </footer>
+<script defer src="/assets/js/privacy-consent.js"></script>
 </body>
 </html>

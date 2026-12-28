@@ -71,7 +71,7 @@ and naturally lead visitors toward the next question they are likely to ask.
 
 <p class="mb-6">
 Rather than designing for demographics,
-SalvageCars.com is designed around the jobs visitors are trying to accomplish.
+SalvageCars.com is designed around the jobs visitors are trying to accomplish. These broad jobs inform current and future capabilities; they are not a promise that all example questions have a dedicated journey or tool.
 </p>
 
 <h3 class="text-xl font-semibold mt-6 mb-2">Job 1 — Evaluate a Salvage Vehicle</h3>
@@ -125,45 +125,56 @@ SalvageCars.com is designed around the jobs visitors are trying to accomplish.
 
 <section class="mb-12">
 <h2 class="text-2xl font-bold mb-4">4. Question Map</h2>
-<p class="mb-4">The Question Map connects common visitor questions to the information needed to answer them. Seven question journeys are available today. Each helps visitors select a jurisdiction and navigate to relevant sections of its State Guidance page.</p><ul class="list-disc ml-8 space-y-2 mb-6">
-<li>Can my salvage vehicle be rebuilt? — <a class="text-blue-600 hover:underline" href="/questions/can-my-vehicle-be-rebuilt/">Rebuilding eligibility</a></li>
-<li>What should I know before buying? — <a class="text-blue-600 hover:underline" href="/questions/before-buying/">Before buying</a></li>
-<li>How do I get my vehicle back on the road? — <a class="text-blue-600 hover:underline" href="/questions/back-on-the-road/">Returning to the road</a></li>
-<li>What if I buy a vehicle from another state? — <a class="text-blue-600 hover:underline" href="/questions/out-of-state-vehicles/">Out-of-state vehicles</a></li>
-<li>How do I sell or transfer my vehicle? — <a class="text-blue-600 hover:underline" href="/questions/selling-or-transferring/">Selling or transferring</a></li>
-<li>What do title brands mean? — <a class="text-blue-600 hover:underline" href="/questions/title-brands/">Title brands</a></li>
-<li>When does my vehicle need an inspection? — <a class="text-blue-600 hover:underline" href="/questions/vehicle-inspections/">Vehicle inspections</a></li>
-</ul><p class="mb-4">These journeys complement the broader questions addressed in educational guides. New guides and future tools should continue to answer identifiable visitor questions.</p>
+<p class="mb-4">The Question Map connects common visitor questions to the information needed to answer them. The following seven homepage questions are listed in their displayed order, with their corresponding journey routes and destination topics.</p>
+<ol class="list-decimal ml-8 space-y-4 mb-6">
+<li><strong>Can my salvage vehicle be rebuilt?</strong><br/><code>/questions/can-my-vehicle-be-rebuilt/</code><br/>Road eligibility</li>
+<li><strong>What do the title brands in my state mean?</strong><br/><code>/questions/title-brands/</code><br/>Title brands and classifications</li>
+<li><strong>Does my vehicle need an inspection?</strong><br/><code>/questions/vehicle-inspections/</code><br/>Inspection and verification requirements</li>
+<li><strong>How do I get my vehicle back on the road?</strong><br/><code>/questions/back-on-the-road/</code><br/>Rebuilding, titling and returning to the road</li>
+<li><strong>What if I bought a vehicle from another state?</strong><br/><code>/questions/out-of-state-vehicles/</code><br/>Out-of-state vehicles and ownership documents</li>
+<li><strong>How do I sell or transfer my vehicle?</strong><br/><code>/questions/selling-or-transferring/</code><br/>Selling, transferring and disclosure requirements</li>
+<li><strong>What should I check before buying a salvage vehicle?</strong><br/><code>/questions/before-buying/</code><br/>State-specific pre-purchase considerations</li>
+</ol>
+<p class="mb-4">Each journey supports all 50 states and the District of Columbia and maps the selected jurisdiction to the relevant section of its State Guidance page. These are public website paths, shown as route references rather than links that depend on the location from which this internal document is opened.</p>
+<p>These journeys complement the broader questions addressed in educational guides. New guides and future tools should continue to answer identifiable visitor questions.</p>
 </section>
 
 <section class="mb-12">
 <h2 class="text-2xl font-bold mb-4">5. User Journeys</h2>
 <p class="mb-4">Visitors may arrive through the homepage, a search result, a guide, a question journey, or a jurisdiction page. Navigation should work from any of these entry points.</p><h3 class="text-xl font-semibold mt-6 mb-2">Question-first journey</h3>
-<p class="mb-4">A visitor chooses a question on the homepage, selects their state or the District of Columbia, and follows a link to the relevant section of that jurisdiction's guidance. Each destination uses a state-specific page anchor.</p><h3 class="text-xl font-semibold mt-6 mb-2">State-first journey</h3>
-<p class="mb-4">A visitor uses the <a class="text-blue-600 hover:underline" href="/#state-guidance">State Guidance directory on the homepage</a> to open a jurisdiction page, then reviews its terminology, procedures, official sources, and related next steps.</p><h3 class="text-xl font-semibold mt-6 mb-2">Guide-first journey</h3>
-<p class="mb-4">A visitor opens an <a class="text-blue-600 hover:underline" href="/guides/">educational guide</a>, learns the general concepts, and follows relevant links to jurisdiction-specific requirements or other guidance.</p><p class="mb-4">The goal is not to force visitors through a fixed sequence. Each page should help them complete their current task and discover the next useful resource.</p>
+<p class="mb-4">A visitor chooses a question on the homepage and opens the corresponding journey page. The journey explains the task, provides a labeled jurisdiction selector containing all 51 jurisdictions, and uses the “View state guidance” action to navigate to the relevant section of the selected jurisdiction's guidance.</p>
+<p class="mb-4">Each journey validates the selection before navigating. The destination uses the jurisdiction’s stable page URL and actual section fragment, not merely the page top. Preserve the existing form behavior and state-specific destination mappings; a default anchor is appropriate only where it exists and addresses the intended task.</p>
+<p class="mb-4">For example, Question Journey 3 uses <code>/states/delaware/#inspection-requirements</code> for Delaware, rather than the common inspection reference ID. Question Journey 5 uses <code>/states/alabama/#out-of-state-repairs</code> for Alabama. Question Journey 6 uses <code>/states/california/#selling-a-rebuilt-vehicle</code> for California. Preserve these and other working exceptions. The journey scripts are the implementation reference for the full mapping set.</p>
+<p class="mb-4">The jurisdiction directory on the homepage remains an independent path to State Guidance when the visitor prefers not to use the question selector.</p><h3 class="text-xl font-semibold mt-6 mb-2">State-first journey</h3>
+<p class="mb-4">A visitor uses the State Guidance directory on the homepage (<code>/#state-guidance</code>) to open a jurisdiction page, then reviews its terminology, procedures, official sources, and related next steps.</p><h3 class="text-xl font-semibold mt-6 mb-2">Guide-first journey</h3>
+<p class="mb-4">A visitor opens an educational guide from <code>/guides/</code>, learns the general concepts, and follows relevant links to jurisdiction-specific requirements or other guidance.</p><p class="mb-4">The goal is not to force visitors through a fixed sequence. Each page should help them complete their current task and discover the next useful resource.</p>
 </section>
 
 <section class="mb-12">
 <h2 class="text-2xl font-bold mb-4">6. Site Structure</h2>
 <h3 class="text-xl font-semibold mt-6 mb-2">Home</h3>
 <p class="mb-4">The homepage introduces the site, presents “What do you need help with?”, provides links to seven question journeys, and includes the State Salvage Vehicle Guidance directory.</p><h3 class="text-xl font-semibold mt-6 mb-2">Questions</h3>
-<p class="mb-4">Seven task-oriented journeys at <code>/questions/</code> connect common questions to relevant sections of the 51 jurisdiction pages. Individual journeys have their own URLs.</p><h3 class="text-xl font-semibold mt-6 mb-2">State Guidance</h3>
-<p class="mb-4">Individual pages at <code>/states/&lt;jurisdiction&gt;/</code> cover all 50 states and the District of Columbia. The directory is on the homepage at <a class="text-blue-600 hover:underline" href="/#state-guidance">/#state-guidance</a>; there is no separate state index page.</p><h3 class="text-xl font-semibold mt-6 mb-2">Guides</h3>
-<p class="mb-4">The <a class="text-blue-600 hover:underline" href="/guides/">guide library</a> currently contains four educational guides, with room to expand into additional buying, rebuilding, selling, and auction topics.</p><h3 class="text-xl font-semibold mt-6 mb-2">Site and policy documents</h3>
-<p class="mb-4">Public pages include the Vision, Architecture, Privacy Policy, and Terms of Use. These describe the site’s purpose, structure, and policies.</p><h3 class="text-xl font-semibold mt-6 mb-2">Future navigation considerations</h3>
+<p class="mb-4">Seven task-oriented journeys under <code>/questions/&lt;journey-slug&gt;/</code> connect common questions to relevant sections of the 51 jurisdiction pages. Each has its own URL; the homepage question list is the entry directory. Do not create a link to a standalone <code>/questions/</code> index unless that destination exists.</p><h3 class="text-xl font-semibold mt-6 mb-2">State Guidance</h3>
+<p class="mb-4">Individual pages at <code>/states/&lt;jurisdiction&gt;/</code> cover all 50 states and the District of Columbia. The directory is on the homepage at <code>/#state-guidance</code>; there is no separate state index page.</p><h3 class="text-xl font-semibold mt-6 mb-2">Guides</h3>
+<p class="mb-4">The guide library at <code>/guides/</code> organizes educational guides on topics including buying salvage vehicles, understanding salvage vehicles, and state and auction terminology. It can expand as additional complete, useful guides become available. The guide directory is not itself an individual educational guide.</p><h3 class="text-xl font-semibold mt-6 mb-2">Site and policy documents</h3>
+<p class="mb-4">Public pages include the Vision (<code>/vision/</code>), Architecture (<code>/architecture/</code>), Privacy Policy (<code>/privacy/</code>), and Terms of Use (<code>/terms/</code>). These describe the site’s purpose, structure, and policies. The shared footer also exposes Privacy Choices; this is a sitewide interaction for reviewing or changing the analytics preference, not a separate content page.</p><h3 class="text-xl font-semibold mt-6 mb-2">Future navigation considerations</h3>
 <p class="mb-4">Potential future sections include calculators, other decision-support tools, vehicle categories, search, and marketplace-related discovery features.</p>
 </section>
 
 <section class="mb-12">
 <h2 class="text-2xl font-bold mb-4">7. Navigation Standards</h2>
-<p class="mb-4">Navigation should remain simple, predictable, and task-oriented. The current homepage provides primary links to the guide library and State Guidance, while the seven question links offer direct task-based entry points.</p><ul class="list-disc ml-8 space-y-2 mb-6">
+<p class="mb-4">Navigation should remain simple, predictable, and task-oriented. The shared header provides the SalvageCars.com home link, Guides, and State Guidance; the homepage’s seven question links provide direct task-based entry points.</p><ul class="list-disc ml-8 space-y-2 mb-6">
 <li>Use clear link labels that describe the destination or task.</li>
 <li>Keep the homepage State Guidance directory as the single state index.</li>
-<li>Preserve stable jurisdiction URLs and section anchors used by question journeys.</li>
+<li>Preserve stable jurisdiction URLs and section anchors used by question journeys, including valid state-specific variants in the existing maps.</li>
+<li>Use consistent breadcrumb paths and jurisdiction labels. Visibly distinguish linked ancestor items from the current page.</li>
+<li>Retain the shared footer links: Vision, Architecture, Privacy, Terms and Privacy Choices. The Privacy Choices control opens the shared consent interface, allowing a visitor to revisit their analytics preference without searching for a separate page.</li>
+<li>Keep the shared header and footer usable on narrow screens, including the complete State Guidance navigation label. Preserve visible keyboard focus and ensure interactive elements are operable using a keyboard.</li>
+<li>Use a single full-row link for each next-step recommendation with a valid destination, including its title and supporting description. Verify title, description, keyboard and touch activation using the Design System pattern.</li>
 <li>Provide a clear path back to the homepage and relevant related information.</li>
 <li>Add navigation for new features only when the destinations exist.</li>
 </ul>
+<p>The <a class="font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-800" href="design-system.html">Design System</a> owns visual treatments for navigation, links and focus. The <a class="font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-800" href="state-page-template.html">State Page Template</a> owns the placement of state-page navigation components.</p>
 </section>
 
 <section class="mb-12">
@@ -175,11 +186,16 @@ SalvageCars.com is designed around the jobs visitors are trying to accomplish.
 <h2 class="text-2xl font-bold mb-4">9. Internal Linking Strategy</h2>
 <p class="mb-4">Every page should function as a useful entry point, including for visitors arriving directly from search engines.</p><ul class="list-disc ml-8 space-y-2 mb-6">
 <li>Link to relevant guides, jurisdiction pages, or question journeys when they help answer the reader's next question.</li>
-<li>Use official government sources for state-specific regulatory information.</li>
-<li>Link to specific jurisdiction sections when an appropriate anchor exists.</li>
+<li>Keep external official resources distinct from internal navigation. Use descriptive, contextual links to authoritative resources in accordance with the State Page Content Model.</li>
+<li>Link to specific jurisdiction sections when an appropriate anchor exists. A contextual link to a detailed section can avoid repeating information, provided the link and its surrounding explanation make the destination clear.</li>
+<li>Keep internal next-step destinations meaningful and working; do not use an empty anchor, an unrelated section, or a placeholder simply to satisfy a template.</li>
 <li>Do not require every page to contain every kind of link; choose links that suit the page's purpose.</li>
 <li>Avoid links to planned pages or tools until those destinations exist.</li>
 </ul>
+<h3 class="text-xl font-semibold mt-8 mb-2">External official-resource navigation</h3>
+<p class="mb-4">Preserve <code>referrerpolicy="no-referrer"</code> on external official-resource hyperlinks, including authorized official-service destinations. Some government resources reject requests containing an originating-site referrer; do not remove this protection merely to simplify markup. A source-level link check cannot establish whether a visitor's click will succeed.</p>
+<p class="mb-4">Preserve established same-tab behavior on ordinary external official links and approved new-tab behavior where appropriate (including Montana). For <code>target="_blank"</code> links, use appropriate <code>rel="noopener noreferrer"</code> protection. Do not change all external links to open new tabs simply for visual or structural uniformity.</p>
+<p>When an official link fails, verify the exact destination and browser behavior, consider referrer restrictions or temporary service availability, and consult the <a class="font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-800" href="state-page-content-model.html">State Page Content Model</a> for source verification. A pasted URL that loads is not sufficient proof that the published hyperlink works when clicked.</p>
 </section>
 
 <section class="mb-12">
@@ -189,7 +205,9 @@ SalvageCars.com is designed around the jobs visitors are trying to accomplish.
 <div>/questions/can-my-vehicle-be-rebuilt/</div>
 <div>/states/new-hampshire/</div>
 <div>/#state-guidance</div>
+<div>/states/delaware/#inspection-requirements</div>
 </div>
+<p class="mt-4">The final example shows a stable state-specific fragment. Preserve the URL and fragment when revising content. When a change is unavoidable, reconcile affected incoming links and question-journey maps and verify the new destination before release.</p>
 </section>
 
 <section class="mb-12">
@@ -212,12 +230,22 @@ Every page on SalvageCars.com should help visitors answer their current question
 <li>Visitors leave with greater confidence than when they arrived.</li>
 <li>The platform remains easy to expand.</li>
 <li>Every guide, state page, and tool fits naturally into the overall structure.</li>
+<li>All existing question-to-jurisdiction mappings lead to the intended valid destinations.</li>
+<li>Visitors can operate the shared navigation and recommendations with a mouse, keyboard or touch, and can access Privacy Choices when needed.</li>
 </ul>
 
 <p class="mt-8 font-semibold">
 If a first-time visitor can arrive from a search engine, solve their immediate problem, discover additional relevant resources, and leave with greater confidence, the navigation has achieved its purpose.
 </p>
 
+</section>
+
+<section class="mb-12 mt-12">
+<h2 class="text-2xl font-bold mb-4">13. Navigation Verification</h2>
+<p class="mb-4">Before releasing a change affecting navigation, run the applicable source-level state guidance, journey-mapping and internal-link checks. The seven journeys and 51 jurisdictions provide 357 mapping combinations at the accepted baseline. Validate actual destination IDs, including exceptions, and check for newly broken links. If the number of journeys or jurisdictions intentionally changes, reconcile the expected mapping count.</p>
+<p class="mb-4">Changes to the seven inline question-navigation scripts also require verification of their approved Content Security Policy hashes. Use the <a class="font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-800" href="README.md#45-security-policy-verification">security policy verification procedure</a>; do not change the policy simply to allow an unexpected script.</p>
+<p class="mb-4">Use targeted browser checks for modified navigation, including selection and activation of a representative journey, the destination section, full-row links, shared header and footer, and keyboard and small-screen interaction as applicable. For changed external official-resource hyperlinks, verify the actual click as well as the destination. Source inspection and automated link checking complement rather than replace browser verification.</p>
+<p>See the <a class="font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-800" href="verification/step-48-state-guidance-consistency-review.md">Step 48 historical verification record</a> for the accepted regression baseline, test coverage and limitations. Follow the Project Documentation &amp; Maintenance Guide for the routine change and release workflow.</p>
 </section>
 
 </main>

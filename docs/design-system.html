@@ -28,8 +28,8 @@
 <li><strong>Product Architecture</strong> defines the major product concepts, capabilities, and how the platform can evolve.</li>
 <li><strong>Site Structure &amp; User Navigation</strong> defines information organization, Jobs To Be Done (JTBD), user journeys, navigation, internal linking, and how visitors move through the site.</li>
 <li><strong>Repository Architecture</strong> defines where source files and internal documentation belong in the repository.</li>
-<li><strong>Design System</strong> defines how information and interactions are presented visually and behaviorally.</li><li><strong>Page Templates</strong> defines the structure and presentation patterns for educational guides.</li><li><strong>State Page Template</strong> defines required and conditional sections of State Guidance pages.</li><li><strong>State Page Content Model</strong> defines State Guidance research, source verification, and maintenance requirements.</li>
-<li><strong>Content Standards</strong> defines editorial conventions for voice, terminology, links, warnings, and other writing guidance when established.</li>
+<li><strong>Design System</strong> defines how information and interactions are presented visually and behaviorally.</li><li><strong><a class="font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-800" href="page-templates.html">Guide Page Template</a></strong> defines the structure and composition of educational guides.</li><li><strong>State Page Template</strong> defines required and conditional sections of State Guidance pages.</li><li><strong>State Page Content Model</strong> defines State Guidance research, source verification, and maintenance requirements.</li>
+<li><strong><a class="font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-800" href="content-standards.html">Content Standards</a></strong> defines editorial conventions for voice, terminology, links, warnings, and other writing guidance.</li>
 </ul>
 <p class="mt-5">When another project document already owns a concept, this document should reference that concept rather than reproduce it.</p>
 </section>
@@ -99,6 +99,7 @@
 <pre class="bg-white border border-slate-200 rounded-md p-4 overflow-x-auto text-sm mb-5"><code>font-family: Inter, ui-sans-serif, system-ui, -apple-system,
 BlinkMacSystemFont, "Segoe UI", sans-serif;</code></pre>
 <p class="mb-4">Typography should optimize readability before visual distinctiveness. One primary typeface should be used throughout the site unless a future need clearly justifies another.</p>
+<p class="mb-4"><strong>Font reliability:</strong> A visitor must be able to read the site without installing any font or waiting for a remote font request. The system sans-serif stack is a functional fallback, not an error state. The accepted production implementation serves Inter locally as seven variable WOFF2 subsets (normal, weights 400–800), with <code>font-display: swap</code> and the fallback stack above. Font-face definitions are maintained in <code>styles/tailwind.input.css</code>; font files and their SIL Open Font License are retained under <code>public/assets/fonts/</code>. Verify that text remains readable if font loading fails. Do not claim that Inter is installed or loading on every visitor's device.</p>
 <div class="overflow-x-auto">
 <table class="w-full border-collapse text-left text-base">
 <thead><tr class="border-b border-slate-300"><th class="py-3 pr-5">Use</th><th class="py-3 pr-5">Desktop</th><th class="py-3 pr-5">Mobile</th><th class="py-3">Weight</th></tr></thead>
@@ -114,7 +115,9 @@ BlinkMacSystemFont, "Segoe UI", sans-serif;</code></pre>
 </table>
 </div>
 <p class="mt-5 mb-4">Body text should use an approximate line height of <strong>1.65</strong>. Long-form content should generally target approximately <strong>60–75 characters per line</strong>.</p>
-<p>Headings should use relatively tight line heights: approximately 1.15 for H1, 1.2 for H2, and 1.3 for H3.</p>
+<p class="mb-4">Headings should use relatively tight line heights: approximately 1.15 for H1, 1.2 for H2, and 1.3 for H3.</p>
+<p class="mb-4">These are general typography values. Component-specific heading and body sizes are intentional exceptions, not a change to semantic heading levels. See section 5.7 for the State Guidance summary and disclaimer.</p>
+<p>Supporting descriptions of official documents and next-step recommendations use a compact 15px type size with approximately 24px line height and secondary text color. Equivalent existing implementations may be retained when the role, legibility and interaction behavior are consistent. Do not enlarge these descriptions to the regular 18px body style merely because a source audit flags their size.</p>
 </div>
 <div>
 <h3 class="text-xl font-semibold mb-3">4.3 Page Widths</h3>
@@ -175,12 +178,45 @@ BlinkMacSystemFont, "Segoe UI", sans-serif;</code></pre>
 <h2 class="text-3xl font-bold">Universal Interaction &amp; Component Rules</h2>
 </div>
 <div class="space-y-10">
-<div><h3 class="text-xl font-semibold mb-3">5.1 Links</h3><p class="mb-4">Inline links should use <strong>#1d4ed8</strong> and be underlined by default so they do not depend on color alone for recognition.</p><p>Navigation links may omit underlines when their interactive role is visually obvious. Link text should be descriptive.</p></div>
-<div><h3 class="text-xl font-semibold mb-3">5.2 Focus States</h3><p>Every interactive element must provide a clearly visible keyboard focus indicator. The default treatment should use an approximately <strong>3px blue outline</strong> with a small offset.</p></div>
+<div><h3 class="text-xl font-semibold mb-3">5.1 Links</h3>
+<p class="mb-4">Inline and contextual resource links should use <strong>#1d4ed8</strong> (blue 700), semibold text, an underline and an approximately 4px underline offset. Hover uses <strong>#1e40af</strong> (blue 800). The underline remains visible so links do not depend on color alone for recognition.</p>
+<p class="mb-4">The implementation reference is <code>font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-800</code>. Equivalent CSS declarations may provide the same presentation. Ensure the applicable styles, including any existing article-level rules, actually produce the intended treatment; utility class names alone are not proof.</p>
+<p class="mb-4">Contextual links may sit within a paragraph or at its end, according to what reads naturally. Breadcrumb links are recognizable, blue and underlined; the current page is identified as the current location rather than as an unnecessary link.</p>
+<p>Navigation links and full-row recommendations may omit underlines when their interactive role is visually obvious. Link text should be descriptive. The destination and external-link handling rules belong in <em>Site Structure &amp; User Navigation</em> and <em>Content Standards</em>.</p></div>
+<div><h3 class="text-xl font-semibold mb-3">5.2 Focus States</h3>
+<p class="mb-4">Every interactive element must provide a clearly visible keyboard focus indicator. The default treatment should use an approximately <strong>3px blue outline</strong> with a small offset, such as <code>outline: 3px solid #2563eb; outline-offset: 3px;</code> applied with <code>:focus-visible</code>. A 2px blue outline with a 2px offset is also an accepted implementation for the corrected State Guidance links and full-row recommendations where the focus remains clear.</p>
+<p class="mb-4">Do not remove focus outlines without an accessible replacement. Hover feedback is not a substitute for keyboard focus. An entire interactive row must receive visible focus when its anchor is reached using Tab.</p>
+<p>Verify focus and activation with a keyboard, not just with a mouse. Browser settings may affect whether links can be reached using Tab; record relevant settings when testing.</p></div>
 <div><h3 class="text-xl font-semibold mb-3">5.3 Responsive Behavior</h3><p>Use Tailwind's standard responsive breakpoints unless a real layout need requires a custom breakpoint. Design should be mobile-first.</p></div>
 <div><h3 class="text-xl font-semibold mb-3">5.4 Motion</h3><p>Motion should be subtle and functional. Decorative animation should generally be avoided, and interfaces should respect <code>prefers-reduced-motion</code>.</p></div>
 <div><h3 class="text-xl font-semibold mb-3">5.5 Icons</h3><p>Icons are supplemental and should not be required for comprehension. An icon should not be the sole label for an important action unless it has an accessible name and its meaning is reliably understood.</p></div>
 <div><h3 class="text-xl font-semibold mb-3">5.6 Component Independence</h3><p>Information architecture and user journeys must not depend on a particular visual component. A JTBD path may begin as a simple text link and later become a card without changing the underlying journey.</p></div>
+<div>
+<h3 class="text-xl font-semibold mb-3">5.7 State Guidance Summary and Disclaimer</h3>
+<p class="mb-4">The two recurring State Guidance components below have an intentionally different hierarchy from the general H2 and body typography. Use a white surface, a 1px slate-200 border, approximately 6px rounding and 24px padding. The corresponding Tailwind surface reference is <code>rounded-md border border-slate-200 bg-white p-6</code>.</p>
+<div class="overflow-x-auto">
+<table class="w-full border-collapse text-left text-base">
+<thead><tr class="border-b border-slate-300"><th class="py-3 pr-5">Component</th><th class="py-3 pr-5">Heading</th><th class="py-3 pr-5">Body</th><th class="py-3">Spacing</th></tr></thead>
+<tbody>
+<tr class="border-b border-slate-200"><td class="py-3 pr-5">What you should know</td><td class="py-3 pr-5">24px mobile; 26px desktop; 700</td><td class="py-3 pr-5">18px; line height 1.65</td><td class="py-3">16px before paragraphs</td></tr>
+<tr><td class="py-3 pr-5">About this guidance</td><td class="py-3 pr-5">22px; 700</td><td class="py-3 pr-5">16px; 28px line height</td><td class="py-3">16px before the first paragraph; 12px before the second; approximately 48px from the preceding section</td></tr>
+</tbody>
+</table>
+</div>
+<p class="mt-5 mb-4">The headings do not require an additional top margin inside the surface. The summary uses prose; the disclaimer uses two paragraphs. Keep jurisdiction-specific summary material and agency references intact. The <em>State Page Template</em> owns the page structure and the <em>State Page Content Model</em> and <em>Content Standards</em> own editorial guidance.</p>
+<p>The surface may be applied to the section itself or to a nested container. Judge the rendered component, not a particular DOM nesting or class ordering. Different amounts of state-specific material do not require identical box heights, paragraph counts in summaries, or document-list structures.</p>
+</div>
+<div>
+<h3 class="text-xl font-semibold mb-3">5.8 Full-row Recommendation Links</h3>
+<p class="mb-4">A State Guidance next-step recommendation with a valid destination is a single real anchor containing both the recommendation title and its supporting description. The entire row, not just the title, is clickable and keyboard-operable. Do not emulate an anchor with a generic clickable container or nest another interactive control in the row.</p>
+<ul class="list-disc ml-8 space-y-2">
+<li>Use a block-level anchor with approximately 20px vertical padding (<code>block py-5</code>), with slate-200 separators between rows.</li>
+<li>Use a semibold, dark title and a compact secondary description (15px type, approximately 24px line height, with a small gap below the title).</li>
+<li>Use a clear visible keyboard focus outline for the whole row. The row may omit the conventional inline-link underline when its navigation role is clear.</li>
+<li>Keep the full row usable on small screens and verify activation from both the title and description.</li>
+</ul>
+<p class="mt-5">Equivalent existing row styles may remain where their presentation and interaction satisfy the intent. The State Page Template defines the placement and required destination behavior.</p>
+</div>
 </div>
 </section>
 <section class="mb-16">
@@ -189,7 +225,9 @@ BlinkMacSystemFont, "Segoe UI", sans-serif;</code></pre>
 <h2 class="text-3xl font-bold">Implementation Guidance</h2>
 </div>
 <div class="space-y-10">
-<div><h3 class="text-xl font-semibold mb-3">6.1 Tailwind as the Primary Styling System</h3><p>SalvageCars.com should use Tailwind CSS as the primary styling system for the current static site.</p></div>
+<div><h3 class="text-xl font-semibold mb-3">6.1 Tailwind as the Primary Styling System</h3>
+<p class="mb-4">SalvageCars.com uses Tailwind CSS as its primary styling system. The accepted production implementation uses pinned Tailwind CSS 3.4.17 and the generated stylesheet <code>/assets/css/tailwind.min.css</code> on every public page. Do not use the Tailwind Play CDN or external font requests in public website pages. Maintain local fonts and their system-font fallback. Existing standalone HTML project documents under <code>docs/</code> may reference a preview CDN or remote fonts. They are outside the public website build and deployment; do not copy that preview setup into public pages.</p>
+<p class="mb-4">The build scans public HTML and JavaScript using <code>tailwind.config.cjs</code> and generates CSS from <code>styles/tailwind.input.css</code>. Keep the build inputs, locked development dependencies and generated file in sync. Rebuild for changes to page utility classes or dynamically applied classes; do not edit the minified output directly. Retain responsive rules, focus states, page-specific CSS and consent-interface styles.</p><p>Recheck representative desktop and mobile rendering, forced font fallback, keyboard and touch navigation, and privacy controls following relevant CSS or font changes. Follow the <a class="font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-800" href="README.md#44-production-css-build">production CSS build procedure</a> in the Project Documentation &amp; Maintenance Guide.</p></div>
 <div><h3 class="text-xl font-semibold mb-3">6.2 Prefer Tailwind Defaults</h3><p class="font-semibold mb-4">Prefer Tailwind defaults when they meet the design requirement. Create custom values only when the product has a real need for them.</p><p>This keeps implementation simple and avoids creating a second custom design language on top of Tailwind.</p></div>
 <div>
 <h3 class="text-xl font-semibold mb-3">6.3 Tailwind Mappings</h3>
@@ -203,11 +241,16 @@ BlinkMacSystemFont, "Segoe UI", sans-serif;</code></pre>
 <li><code>border-slate-200</code> for standard borders.</li>
 <li><code>text-blue-700</code> for primary links and actions.</li>
 <li><code>hover:text-blue-800</code> for link hover states.</li>
+<li><code>font-semibold underline underline-offset-4</code> for contextual resource links.</li>
+<li><code>focus-visible</code> styles or equivalent CSS for a visible keyboard focus indicator.</li>
 <li><code>rounded-md</code> as the default subtle corner treatment.</li>
 </ul>
 </div>
 <div><h3 class="text-xl font-semibold mb-3">6.4 Information Hierarchy</h3><p class="mb-4">The visual system should establish a clear progression from primary information to supporting information.</p><p>Editorial rules for writing headings, paragraphs, terminology, links, warnings, and other content belong in <em>Content Standards</em>.</p></div>
 <div><h3 class="text-xl font-semibold mb-3">6.5 Reusable Components</h3><p class="mb-4">Buttons, cards, callouts, tables, forms, navigation components, and other patterns should be documented when they meet recurring content or interaction needs.</p><p>Standardize a reusable component when its use cases and accessibility requirements are understood. Do not require cards or other decorative containers where simple text and links serve visitors better.</p></div>
+<div><h3 class="text-xl font-semibold mb-3">6.6 Verifying Presentation Changes</h3>
+<p class="mb-4">Changes to presentation standards should be verified in the affected pages before publishing. Check the actual rendering at representative desktop and mobile widths, inspect link behavior and keyboard focus, and run the applicable source-level audit. Source checks complement rather than replace browser testing; a review finding is not automatically a defect.</p>
+<p>Record approved variations when they preserve the visual and interaction intent. For the accepted State Guidance consistency baseline, see the <a class="font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-800" href="verification/step-48-state-guidance-consistency-review.md">Step 48 historical verification record</a>. Refer to the Project Documentation &amp; Maintenance Guide for the routine change and verification workflow.</p></div>
 </div>
 </section>
 <section class="mb-12">
